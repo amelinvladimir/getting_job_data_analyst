@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:15
+    container_name: analytics_bank_db
+    environment:
+      POSTGRES_DB: bank_analytics
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: analyst123
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./data.sql:/docker-entrypoint-initdb.d/02-data.sql
+      - bank_data_volume:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analyst -d bank_analytics"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  postgres-db1:
+    image: postgres:15
+    container_name: analytics_bank_db2
+    environment:
+      POSTGRES_DB: bank_analytics
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: analyst123
+    ports:
+      - "5430:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analyst -d bank_analytics"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  bank_data_volume:
+    driver: local
+
+# Как использовать:
+# 1. Положите этот файл и SQL-файлы в одну папку
+# 2. Выполните: docker-compose up -d
+# 3. Подключиться: host=localhost, port=5432, DB=bank_analytics, user=analyst, password=analyst123
