@@ -28,13 +28,13 @@
 
 3. Примените дамп:
    ```bash
-   psql -d bank_analytics -U analyst < dump.sql
+   psql -d bank_analytics -U [имя пользователя postgres] < dump.sql
    ```
    > 🔐 Если используется пользователь с паролем, добавьте флаг `-U имя_пользователя`
 
 4. Подключитесь:
    ```bash
-   psql -d bank_analytics
+   psql -d bank_analytics -U [имя пользователя postgres]
    ```
 
 > 🔐 Если используется пользователь с паролем, добавьте флаг `-U имя_пользователя`
