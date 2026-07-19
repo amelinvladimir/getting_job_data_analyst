@@ -8,6 +8,7 @@
 - [`docker-compose.yml`](docker-compose.yml) — запуск через Docker
 - [`dump.sql`](dump.sql) — дамп для локального Postgres
 - [`tables_description.md`](tables_description.md) — описание всех таблиц и колонок
+- [`bank_analytics.dump](bank_analytics.dump) — dump базы данных для восстановления в локальном PostgreSQL
 
 ## Особенности данных
 - Неравномерные распределения
@@ -15,7 +16,7 @@
 - Пропущенные и смещённые поля
 - Дубли и неестественные зависимости (для обнаружения гипотез)
 
-### 🛠 Как развернуть дамп локально
+### 🛠 Как развернуть дамп локально (вариант 1)
 
 1. Убедитесь, что у вас установлен PostgreSQL (версия 12+)
 
@@ -46,3 +47,24 @@
 - У клиентов из регионов с низким доходом высокая доля отказов без объяснения
 - Влияние возраста на одобрение кредитов
 - Ошибки сотрудников скорингового отдела (15% решений за июнь не имеют пояснения)
+
+### 🛠 Как развернуть дамп локально (вариант 2)
+
+1. Убедитесь, что у вас установлен PostgreSQL (версия 12+)
+
+2. Создайте пустую базу данных (или пропустите, если будете использовать существующую):
+   ```bash
+   createdb bank_analytics
+   ```
+
+   Выполните этот скрипт в DBeaver или другом клиенте postgreSQL.
+
+3. В DBeaver нажмите правой кнопкой мыши на имя БД bank_analytics и выберите tools -> restore
+<img width="567" height="265" alt="image" src="https://github.com/user-attachments/assets/339c234b-0531-4927-ba15-974cb55064af" />
+
+4. Выполните восстановление из dump:
+- выберите тип Custom
+- скачайте файл https://github.com/amelinvladimir/getting_job_data_analyst/blob/main/bank_analytics.dump и укажите путь к нему
+- нажмите Start
+
+<img width="831" height="498" alt="image" src="https://github.com/user-attachments/assets/8e78f0b6-88f7-4564-aca9-2ff2f2b415d0" />
